@@ -7,7 +7,6 @@ import '../l10n/app_localizations.dart';
 class AppLanguage extends ValueNotifier<Locale?> {
   AppLanguage() : super(null);
 
-  // web/ads.js reads the same value, stored as "flutter.language".
   static const _key = 'language';
 
   /// The name of each language, in that language.

@@ -51,14 +51,9 @@ npx wrangler login
 npm run build && npm run deploy
 ```
 
-`ads.json` contiene l'account e l'unità pubblicitaria AdSense. Chi pubblica una propria copia deve metterci i propri dati o lasciare gli annunci spenti. Per accenderli, in quest'ordine:
+L'app è pensata per i bambini piccoli: non contiene pubblicità.
 
-1. Attendi che AdSense approvi il dominio principale: il suo `ads.txt` vale anche per i sottodomini.
-2. Pubblica il messaggio di consenso GDPR in **Privacy e messaggi**.
-3. Lascia spenti gli **annunci automatici**: potrebbero coprire l'app.
-4. Metti `"enabled": true`, poi esegui `npm run build` e `npm run deploy`. Pagina privacy e intestazioni di sicurezza cambiano da sole.
-
-`web/_headers` imposta una Content-Security-Policy che blocca ogni risorsa esterna: nessun font, script o contatore viene caricato da altri siti. Con gli annunci attivi la policy si apre ai server di Google, ma continua a vietare audio e video pubblicitari nella pagina e la riproduzione automatica con suono nei riquadri.
+`web/_headers` imposta una Content-Security-Policy che blocca ogni risorsa esterna: nessun font, script o contatore viene caricato da altri siti.
 
 ## Sostieni il progetto
 

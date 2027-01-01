@@ -3,7 +3,6 @@
 LICENSE
 NOTICE.md
 README.md
-ads.json
 analysis_options.yaml
 android/.gitignore
 android/app/build.gradle.kts
@@ -172,7 +171,6 @@ tool/audio/package-lock.json
 tool/audio/package.json
 tool/finish-web.mjs
 web/_headers
-web/ads.js
 web/favicon.png
 web/flutter_bootstrap.js
 web/icons/Icon-192.png
