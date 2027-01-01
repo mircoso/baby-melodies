@@ -35,7 +35,7 @@ cd tool/audio && npm install && npm run build
 
 ## Pubblicazione su Cloudflare
 
-Il sito è fatto di soli file statici su Cloudflare Workers. Chi pubblica una propria copia deve cambiare il dominio in `wrangler.jsonc` e gli indirizzi in `lib/app_info.dart`.
+Il sito è fatto di file statici su Cloudflare Workers; `worker/audio.js` aggiunge solo le richieste parziali dell'audio, necessarie a Safari. Chi pubblica una propria copia deve cambiare il dominio in `wrangler.jsonc` e gli indirizzi in `lib/app_info.dart`.
 
 ```bash
 npm install

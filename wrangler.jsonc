@@ -1,9 +1,16 @@
-// Cloudflare Workers, static files only. `npm run deploy` publishes build/web
-// and creates the DNS record and the certificate for the custom domain.
+// Cloudflare Workers: static files, plus a few lines of code for the audio.
+// `npm run deploy` publishes build/web and creates the DNS record and the
+// certificate for the custom domain.
 {
   "name": "baby-melodies",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./build/web", "not_found_handling": "404-page" },
+  "main": "worker/audio.js",
+  "assets": {
+    "directory": "./build/web",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/assets/assets/audio/*"]
+  },
   "routes": [{ "pattern": "babymelodies.mircoso.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,

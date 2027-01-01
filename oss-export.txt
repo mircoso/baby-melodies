@@ -154,4 +154,5 @@ web/privacy.html
 web/pwa.js
 web/style.css
 web/sw.js
+worker/audio.js
 wrangler.jsonc
