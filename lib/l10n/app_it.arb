@@ -1,0 +1,23 @@
+{
+  "@@locale": "it",
+  "description": "Ninne nanne e rumori bianchi in riproduzione continua e casuale, per conciliare il sonno.",
+  "descriptionBackground": "Continuano anche con lo schermo bloccato.",
+  "listenTo": "Cosa ascoltare",
+  "music": "Musica",
+  "noise": "Rumori bianchi",
+  "duration": "Durata",
+  "hours": "{count, plural, =1{1 ora} other{{count} ore}}",
+  "timeLeft": "Tempo rimanente",
+  "play": "Play",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "stop": "Stop",
+  "donate": "Dona",
+  "about": "Informazioni",
+  "close": "Chiudi",
+  "license": "Versione {version}\n{copyright}\n\nSoftware libero con licenza GNU AGPL v3 o successiva, distribuito senza alcuna garanzia.",
+  "advice": "Tieni il volume basso e il dispositivo lontano dalla culla.",
+  "sourceCode": "Codice sorgente",
+  "privacy": "Privacy",
+  "thirdParty": "Licenze di terze parti"
+}

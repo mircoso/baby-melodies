@@ -1,0 +1,23 @@
+{
+  "@@locale": "fr",
+  "description": "Berceuses et bruits blancs en lecture continue et aléatoire, pour favoriser le sommeil.",
+  "descriptionBackground": "La lecture continue même avec l'écran verrouillé.",
+  "listenTo": "Que voulez-vous écouter ?",
+  "music": "Musique",
+  "noise": "Bruits blancs",
+  "duration": "Durée",
+  "hours": "{count, plural, =1{1 heure} other{{count} heures}}",
+  "timeLeft": "Temps restant",
+  "play": "Lecture",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "stop": "Arrêter",
+  "donate": "Faire un don",
+  "about": "Informations",
+  "close": "Fermer",
+  "license": "Version {version}\n{copyright}\n\nLogiciel libre sous licence GNU AGPL v3 ou ultérieure, distribué sans aucune garantie.",
+  "advice": "Gardez un volume bas et éloignez l'appareil du berceau.",
+  "sourceCode": "Code source",
+  "privacy": "Confidentialité",
+  "thirdParty": "Licences tierces"
+}

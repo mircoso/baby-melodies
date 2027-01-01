@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show basicLocaleListResolution;
 import 'package:just_audio/just_audio.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/melody.dart';
 import 'melody_player.dart';
 
@@ -48,9 +50,17 @@ class BabyAudioHandler extends BaseAudioHandler implements MelodyPlayer {
   @override
   Stream<void> get stopRequested => _stopRequested.stream;
 
+  /// The notification has no BuildContext to read the app's language from.
+  String get _languageCode => basicLocaleListResolution(
+    PlatformDispatcher.instance.locales,
+    AppLocalizations.supportedLocales,
+  ).languageCode;
+
   @override
   Future<void> playMelody(Melody melody) async {
-    mediaItem.add(MediaItem(id: melody.fileName, title: melody.title, artist: 'Baby Melodies'));
+    mediaItem.add(
+      MediaItem(id: melody.fileName, title: melody.titleIn(_languageCode), artist: 'Baby Melodies'),
+    );
     try {
       final duration = kIsWeb
           // setAsset would turn the whole file into a data: URL, which is heavy

@@ -7,5 +7,8 @@ abstract final class AppInfo {
   /// who use the app over the network. Forks must point this to their own code.
   static final source = Uri.parse('https://github.com/mircoso/baby-melodies');
   static final donate = Uri.parse('https://paypal.me/MircoSolato');
-  static final privacy = Uri.parse('https://babymelodies.mircoso.com/privacy');
+
+  /// The page holds every language, each under its own code.
+  static Uri privacy(String languageCode) =>
+      Uri.parse('https://babymelodies.mircoso.com/privacy#$languageCode');
 }

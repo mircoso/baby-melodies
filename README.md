@@ -1,12 +1,12 @@
 # Baby Melodies
 
-Ninne nanne in riproduzione continua e casuale, con timer di spegnimento a 1, 2 o 3 ore. Gratis e open source, senza registrazione.
+Ninne nanne o rumori bianchi in riproduzione continua e casuale, con timer di spegnimento a 1, 2 o 3 ore. Gratis e open source, senza registrazione.
 
 **App web: <https://babymelodies.mircoso.com>**
 
 Si installa come un'app: su Android con *Installa app* nel menu di Chrome, su iPhone e iPad con *Condividi > Aggiungi alla schermata Home* in Safari. Dopo la prima visita funziona anche senza connessione.
 
-*A free lullaby player with a sleep timer, written in Flutter for web, Android and iOS. The interface is in Italian.*
+*A free lullaby and white noise player with a sleep timer, written in Flutter for web, Android and iOS. Available in English, Italian, French, Spanish, German and Portuguese.*
 
 ## Sviluppo
 
@@ -24,10 +24,12 @@ flutter test
 | --- | --- |
 | `lib/` | L'app: controller, servizi audio, interfaccia |
 | `web/` | Pagina, manifest, service worker per l'uso offline, intestazioni di sicurezza |
+| `lib/l10n/` | Le traduzioni (`app_*.arb`) |
 | `assets/audio/` | Le melodie, generate da `tool/audio/build.mjs` |
+| `assets/noise/` | I rumori per dormire, generati da `tool/audio/noise.mjs` |
 | `android/`, `ios/` | Progetti nativi |
 
-Per rigenerare le melodie:
+Per rigenerare melodie e rumori:
 
 ```bash
 cd tool/audio && npm install && npm run build

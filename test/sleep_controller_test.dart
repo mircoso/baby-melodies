@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:baby_melodies/controllers/sleep_controller.dart';
 import 'package:baby_melodies/services/melody_catalog.dart';
+import 'package:baby_melodies/services/noise_catalog.dart';
 import 'package:clock/clock.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,9 +42,9 @@ void main() {
   test('starts stopped with one hour selected', () {
     final controller = createController();
     expect(controller.status, PlaybackStatus.stopped);
-    expect(controller.selectedDuration.length, const Duration(hours: 1));
+    expect(controller.selectedDuration, const Duration(hours: 1));
     expect(controller.remainingText, '01:00:00');
-    expect(controller.playPauseText, 'Play');
+    expect(controller.status, PlaybackStatus.stopped);
   });
 
   test('selected duration is shown while stopped', () {
@@ -56,8 +57,8 @@ void main() {
       tap(controller, time);
       expect(controller.status, PlaybackStatus.playing);
       expect(player.played, hasLength(1));
-      expect(controller.currentTitle, player.played.single.title);
-      expect(controller.playPauseText, 'Pausa');
+      expect(controller.current, player.played.single);
+      expect(controller.status, PlaybackStatus.playing);
 
       time.elapse(const Duration(minutes: 1));
       expect(controller.remainingText, '00:59:00');
@@ -69,6 +70,25 @@ void main() {
       tap(controller, time);
       controller.selectedDuration = SleepController.durations[2];
       expect(controller.selectedDuration, SleepController.durations[0]);
+    });
+  });
+
+  test('noise option plays only noises, all of them in turn', () {
+    run((controller, time) {
+      controller.sound = Sound.noise;
+      tap(controller, time);
+      for (var i = 1; i < noiseCatalog.length; i++) {
+        player.end();
+      }
+      expect(player.played.toSet(), noiseCatalog.toSet());
+    });
+  });
+
+  test('sound cannot change while playing', () {
+    run((controller, time) {
+      tap(controller, time);
+      controller.sound = Sound.noise;
+      expect(controller.sound, Sound.music);
     });
   });
 
@@ -88,7 +108,7 @@ void main() {
       tap(controller, time);
       expect(controller.status, PlaybackStatus.paused);
       expect(player.lastCall, 'pause');
-      expect(controller.playPauseText, 'Riprendi');
+      expect(controller.status, PlaybackStatus.paused);
 
       time.elapse(const Duration(hours: 1));
       expect(controller.remainingText, '00:50:00');
@@ -105,7 +125,7 @@ void main() {
       time.elapse(const Duration(minutes: 61));
       expect(controller.status, PlaybackStatus.stopped);
       expect(player.lastCall, 'stop');
-      expect(controller.currentTitle, isEmpty);
+      expect(controller.current, isNull);
       expect(time.periodicTimerCount, 0);
     });
   });
@@ -151,7 +171,7 @@ void main() {
       player.externallyPlaying(false);
       time.elapse(const Duration(minutes: 30));
       expect(controller.status, PlaybackStatus.paused);
-      expect(controller.playPauseText, 'Riprendi');
+      expect(controller.status, PlaybackStatus.paused);
       expect(controller.remainingText, '00:50:00');
     });
   });

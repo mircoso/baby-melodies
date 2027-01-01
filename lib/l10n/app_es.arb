@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "description": "Nanas y ruido blanco en reproducción continua y aleatoria, para ayudar a dormir.",
+  "descriptionBackground": "Siguen sonando con la pantalla bloqueada.",
+  "listenTo": "Qué escuchar",
+  "music": "Música",
+  "noise": "Ruido blanco",
+  "duration": "Duración",
+  "hours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "timeLeft": "Tiempo restante",
+  "play": "Reproducir",
+  "pause": "Pausa",
+  "resume": "Reanudar",
+  "stop": "Detener",
+  "donate": "Donar",
+  "about": "Información",
+  "close": "Cerrar",
+  "license": "Versión {version}\n{copyright}\n\nSoftware libre con licencia GNU AGPL v3 o posterior, distribuido sin ninguna garantía.",
+  "advice": "Mantén el volumen bajo y el dispositivo lejos de la cuna.",
+  "sourceCode": "Código fuente",
+  "privacy": "Privacidad",
+  "thirdParty": "Licencias de terceros"
+}

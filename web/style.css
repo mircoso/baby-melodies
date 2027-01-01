@@ -12,5 +12,7 @@ html, body { background: var(--bg); color: var(--fg); }
 #ad ins { display: block; width: 100%; max-width: 728px; height: 90px; margin: 4px auto 0; }
 #ad button { padding: 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 
+section { padding-top: 16px; }
+
 main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; font: 16px/1.6 system-ui, sans-serif; }
 main a { color: var(--link); }

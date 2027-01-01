@@ -4,6 +4,19 @@
 const box = document.getElementById('ad');
 // Forks and previews must not send traffic to this account.
 if (location.hostname === box.dataset.host) {
+  // Google allows only these words as a heading for the ads.
+  const texts = {
+    it: ['Annunci', 'Scelte sulla privacy'],
+    fr: ['Annonces', 'Choix de confidentialité'],
+    es: ['Anuncios', 'Opciones de privacidad'],
+    de: ['Anzeigen', 'Datenschutzoptionen'],
+    pt: ['Anúncios', 'Opções de privacidade'],
+  };
+  const language = navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === 'en' || texts[l]);
+  const [label, choices] = texts[language] ?? ['Advertisements', 'Privacy choices'];
+  box.querySelector('span').textContent = label;
+  box.querySelector('button').textContent = choices;
+
   const ads = (window.adsbygoogle = window.adsbygoogle || []);
   // The app is about babies: no profiling, whatever the consent.
   ads.requestNonPersonalizedAds = 1;

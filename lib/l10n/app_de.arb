@@ -1,0 +1,23 @@
+{
+  "@@locale": "de",
+  "description": "Schlaflieder und weißes Rauschen in zufälliger Endlosschleife, zum sanften Einschlafen.",
+  "descriptionBackground": "Die Wiedergabe läuft auch bei gesperrtem Bildschirm weiter.",
+  "listenTo": "Was möchten Sie hören?",
+  "music": "Musik",
+  "noise": "Rauschen",
+  "duration": "Dauer",
+  "hours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
+  "timeLeft": "Verbleibende Zeit",
+  "play": "Abspielen",
+  "pause": "Pause",
+  "resume": "Fortsetzen",
+  "stop": "Stopp",
+  "donate": "Spenden",
+  "about": "Informationen",
+  "close": "Schließen",
+  "license": "Version {version}\n{copyright}\n\nFreie Software unter der GNU AGPL v3 oder neuer, ohne jede Gewährleistung.",
+  "advice": "Halten Sie die Lautstärke niedrig und das Gerät vom Bettchen fern.",
+  "sourceCode": "Quellcode",
+  "privacy": "Datenschutz",
+  "thirdParty": "Lizenzen Dritter"
+}

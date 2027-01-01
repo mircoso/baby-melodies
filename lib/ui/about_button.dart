@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_info.dart';
+import '../l10n/app_localizations.dart';
 
 /// Opens the dialog with licence, source code, privacy and third-party notices.
 class AboutButton extends StatelessWidget {
@@ -13,7 +14,7 @@ class AboutButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton(
     onPressed: () =>
         unawaited(showDialog<void>(context: context, builder: (_) => const _InfoDialog())),
-    child: const Text('Informazioni'),
+    child: Text(AppLocalizations.of(context).about),
   );
 }
 
@@ -25,7 +26,7 @@ class DonateButton extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
     onPressed: () => unawaited(launchUrl(AppInfo.donate)),
     icon: const Icon(Icons.favorite, size: 18),
-    label: const Text('Dona'),
+    label: Text(AppLocalizations.of(context).donate),
   );
 }
 
@@ -33,36 +34,36 @@ class _InfoDialog extends StatelessWidget {
   const _InfoDialog();
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Baby Melodies'),
-    content: SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Versione ${AppInfo.version}\n${AppInfo.copyright}\n\n'
-            'Software libero con licenza GNU AGPL v3 o successiva, distribuito '
-            'senza alcuna garanzia.',
-          ),
-          const SizedBox(height: 12),
-          _Link('Codice sorgente', () => launchUrl(AppInfo.source)),
-          _Link('Privacy', () => launchUrl(AppInfo.privacy)),
-          _Link('Licenze di terze parti', () async {
-            showLicensePage(
-              context: context,
-              applicationName: 'Baby Melodies',
-              applicationVersion: AppInfo.version,
-              applicationLegalese: AppInfo.copyright,
-            );
-          }),
-        ],
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
+    return AlertDialog(
+      title: const Text('Baby Melodies'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.advice),
+            const SizedBox(height: 12),
+            Text(l10n.license(AppInfo.version, AppInfo.copyright)),
+            const SizedBox(height: 12),
+            _Link(l10n.sourceCode, () => launchUrl(AppInfo.source)),
+            _Link(l10n.privacy, () => launchUrl(AppInfo.privacy(languageCode))),
+            _Link(l10n.thirdParty, () async {
+              showLicensePage(
+                context: context,
+                applicationName: 'Baby Melodies',
+                applicationVersion: AppInfo.version,
+                applicationLegalese: AppInfo.copyright,
+              );
+            }),
+          ],
+        ),
       ),
-    ),
-    actions: [
-      TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Chiudi')),
-    ],
-  );
+      actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.close))],
+    );
+  }
 }
 
 class _Link extends StatelessWidget {

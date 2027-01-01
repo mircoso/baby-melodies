@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "description": "Lullabies and white noise, shuffled and played non-stop, to help your little one fall asleep.",
+  "descriptionBackground": "It keeps playing with the screen locked.",
+  "listenTo": "What to play",
+  "music": "Music",
+  "noise": "White noise",
+  "duration": "Duration",
+  "hours": "{count, plural, =1{1 hour} other{{count} hours}}",
+  "@hours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeLeft": "Time left",
+  "play": "Play",
+  "pause": "Pause",
+  "resume": "Resume",
+  "stop": "Stop",
+  "donate": "Donate",
+  "about": "About",
+  "close": "Close",
+  "license": "Version {version}\n{copyright}\n\nFree software under the GNU AGPL v3 or later, distributed without any warranty.",
+  "@license": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "copyright": {
+        "type": "String"
+      }
+    }
+  },
+  "advice": "Keep the volume low and the device away from the cot.",
+  "sourceCode": "Source code",
+  "privacy": "Privacy",
+  "thirdParty": "Third-party licences"
+}

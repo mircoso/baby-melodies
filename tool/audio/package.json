@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "scripts": { "build": "node build.mjs ../../assets/audio" },
+  "scripts": { "build": "node build.mjs ../../assets/audio && node noise.mjs ../../assets/noise" },
   "devDependencies": { "@breezystack/lamejs": "1.2.7" }
 }

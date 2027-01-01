@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+# The first language is the one used when the device's is not supported.
+preferred-supported-locales: [en]
+nullable-getter: false
+format: true

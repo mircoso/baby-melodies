@@ -9,7 +9,7 @@
     "directory": "./build/web",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/assets/assets/audio/*"]
+    "run_worker_first": ["/assets/assets/audio/*", "/assets/assets/noise/*"]
   },
   "routes": [{ "pattern": "babymelodies.mircoso.com", "custom_domain": true }],
   "workers_dev": false,

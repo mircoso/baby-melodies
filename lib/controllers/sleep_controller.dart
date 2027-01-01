@@ -6,27 +6,28 @@ import 'package:flutter/foundation.dart';
 import '../models/melody.dart';
 import '../services/melody_catalog.dart';
 import '../services/melody_player.dart';
+import '../services/noise_catalog.dart';
 import '../services/shuffle_playlist.dart';
 import '../services/sleep_timer.dart';
 
 enum PlaybackStatus { stopped, playing, paused }
 
-class SleepDuration {
-  const SleepDuration(this.label, this.length);
+/// What to fall asleep to.
+enum Sound { music, noise }
 
-  final String label;
-  final Duration length;
-}
-
-/// Screen state and logic: shuffled melodies until the sleep timer runs out.
+/// Screen state and logic: shuffled melodies or noises until the sleep timer runs out.
 class SleepController extends ChangeNotifier {
   SleepController(
     this._player, {
     List<Melody> melodies = melodyCatalog,
+    List<Melody> noises = noiseCatalog,
     Random? random,
     this._requestPermissions,
-  }) : _melodyCount = melodies.length,
-       _playlist = ShufflePlaylist(melodies, random: random) {
+  }) : _sizes = {Sound.music: melodies.length, Sound.noise: noises.length},
+       _playlists = {
+         Sound.music: ShufflePlaylist(melodies, random: random),
+         Sound.noise: ShufflePlaylist(noises, random: random),
+       } {
     _subscriptions = [
       _player.melodyEnded.listen((_) => _onMelodyEnded()),
       _player.melodyFailed.listen((_) => _onMelodyFailed()),
@@ -35,30 +36,38 @@ class SleepController extends ChangeNotifier {
     ];
   }
 
-  static const durations = [
-    SleepDuration('1 ora', Duration(hours: 1)),
-    SleepDuration('2 ore', Duration(hours: 2)),
-    SleepDuration('3 ore', Duration(hours: 3)),
-  ];
+  static const durations = [Duration(hours: 1), Duration(hours: 2), Duration(hours: 3)];
 
   final MelodyPlayer _player;
-  final int _melodyCount;
-  final ShufflePlaylist<Melody> _playlist;
+  final Map<Sound, int> _sizes;
+  final Map<Sound, ShufflePlaylist<Melody>> _playlists;
   final Future<void> Function()? _requestPermissions;
   final SleepTimer _sleepTimer = SleepTimer();
   late final List<StreamSubscription<Object?>> _subscriptions;
   Timer? _ticker;
   int _consecutiveFailures = 0;
 
-  SleepDuration _selectedDuration = durations.first;
+  Sound _sound = Sound.music;
+  Duration _selectedDuration = durations.first;
   PlaybackStatus _status = PlaybackStatus.stopped;
-  String _currentTitle = '';
+  Melody? _current;
   Duration _remaining = Duration.zero;
 
-  SleepDuration get selectedDuration => _selectedDuration;
+  Sound get sound => _sound;
 
-  set selectedDuration(SleepDuration value) {
-    if (!isStopped || identical(value, _selectedDuration)) {
+  set sound(Sound value) {
+    if (!isStopped || value == _sound) {
+      return;
+    }
+
+    _sound = value;
+    notifyListeners();
+  }
+
+  Duration get selectedDuration => _selectedDuration;
+
+  set selectedDuration(Duration value) {
+    if (!isStopped || value == _selectedDuration) {
       return;
     }
 
@@ -72,18 +81,13 @@ class SleepController extends ChangeNotifier {
 
   bool get isPlaying => _status == PlaybackStatus.playing;
 
-  String get currentTitle => _currentTitle;
+  /// The melody or noise being played, if any.
+  Melody? get current => _current;
 
   Duration get remaining => _remaining;
 
-  String get playPauseText => switch (_status) {
-    PlaybackStatus.playing => 'Pausa',
-    PlaybackStatus.paused => 'Riprendi',
-    PlaybackStatus.stopped => 'Play',
-  };
-
   String get remainingText {
-    final value = isStopped ? _selectedDuration.length : _remaining;
+    final value = isStopped ? _selectedDuration : _remaining;
     String two(int n) => n.toString().padLeft(2, '0');
     return '${two(value.inHours)}:${two(value.inMinutes % 60)}:${two(value.inSeconds % 60)}';
   }
@@ -96,8 +100,8 @@ class SleepController extends ChangeNotifier {
           return;
         }
 
-        _sleepTimer.start(_selectedDuration.length);
-        _playlist.reset();
+        _sleepTimer.start(_selectedDuration);
+        _playlists[_sound]!.reset();
         _consecutiveFailures = 0;
         _status = PlaybackStatus.playing;
         _playNext();
@@ -127,15 +131,15 @@ class SleepController extends ChangeNotifier {
     _ticker = null;
     _sleepTimer.reset();
     _status = PlaybackStatus.stopped;
-    _currentTitle = '';
+    _current = null;
     _remaining = Duration.zero;
     unawaited(_player.stop());
     notifyListeners();
   }
 
   void _playNext() {
-    final melody = _playlist.next();
-    _currentTitle = melody.title;
+    final melody = _playlists[_sound]!.next();
+    _current = melody;
     unawaited(_player.playMelody(melody));
   }
 
@@ -192,7 +196,7 @@ class SleepController extends ChangeNotifier {
 
   void _onMelodyFailed() {
     // Skip a broken file, but give up if nothing in the catalog plays.
-    if (_status != PlaybackStatus.playing || ++_consecutiveFailures >= _melodyCount) {
+    if (_status != PlaybackStatus.playing || ++_consecutiveFailures >= _sizes[_sound]!) {
       stop();
       return;
     }

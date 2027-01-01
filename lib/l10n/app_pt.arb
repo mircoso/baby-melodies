@@ -1,0 +1,23 @@
+{
+  "@@locale": "pt",
+  "description": "Canções de embalar e ruído branco em reprodução contínua e aleatória, para ajudar a dormir.",
+  "descriptionBackground": "Continuam a tocar com o ecrã bloqueado.",
+  "listenTo": "O que ouvir",
+  "music": "Música",
+  "noise": "Ruído branco",
+  "duration": "Duração",
+  "hours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "timeLeft": "Tempo restante",
+  "play": "Reproduzir",
+  "pause": "Pausar",
+  "resume": "Retomar",
+  "stop": "Parar",
+  "donate": "Doar",
+  "about": "Informações",
+  "close": "Fechar",
+  "license": "Versão {version}\n{copyright}\n\nSoftware livre com licença GNU AGPL v3 ou posterior, distribuído sem qualquer garantia.",
+  "advice": "Mantenha o volume baixo e o dispositivo longe do berço.",
+  "sourceCode": "Código-fonte",
+  "privacy": "Privacidade",
+  "thirdParty": "Licenças de terceiros"
+}

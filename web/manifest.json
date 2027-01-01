@@ -7,7 +7,7 @@
     "display": "standalone",
     "background_color": "#1E1B4B",
     "theme_color": "#1E1B4B",
-    "description": "Ninne nanne in riproduzione casuale con timer di spegnimento.",
+    "description": "Ninne nanne e rumori bianchi, con timer di spegnimento.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

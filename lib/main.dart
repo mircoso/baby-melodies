@@ -3,9 +3,9 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'controllers/sleep_controller.dart';
+import 'l10n/app_localizations.dart';
 import 'services/baby_audio_handler.dart';
 import 'services/web_audio_fix.dart';
 import 'ui/app_theme.dart';
@@ -51,9 +51,8 @@ class BabyMelodiesApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      locale: const Locale('it'),
-      supportedLocales: const [Locale('it')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       home: HomePage(controller: controller),
     );
   }

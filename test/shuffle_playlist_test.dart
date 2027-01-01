@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:baby_melodies/services/melody_catalog.dart';
+import 'package:baby_melodies/services/noise_catalog.dart';
 import 'package:baby_melodies/services/shuffle_playlist.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -50,8 +51,8 @@ void main() {
     expect(files.toSet(), hasLength(files.length));
   });
 
-  test('every catalog file exists in assets/audio', () {
-    for (final melody in melodyCatalog) {
+  test('every catalog file exists', () {
+    for (final melody in [...melodyCatalog, ...noiseCatalog]) {
       expect(File(melody.assetPath).existsSync(), isTrue, reason: 'Missing ${melody.fileName}');
     }
   });

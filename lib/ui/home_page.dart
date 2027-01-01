@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../controllers/sleep_controller.dart';
+import '../l10n/app_localizations.dart';
 import 'about_button.dart';
 
 class HomePage extends StatelessWidget {
@@ -13,6 +14,8 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
     final muted = theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
     // Without an AppBar the status bar icons do not follow the theme by themselves.
@@ -46,18 +49,18 @@ class HomePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Ninne nanne in riproduzione continua e casuale, arrangiate per conciliare il '
-                        'sonno.'
                         // Browsers decide for themselves what runs behind a locked screen.
-                        '${kIsWeb ? '' : ' La musica continua anche con lo schermo bloccato.'}',
+                        kIsWeb
+                            ? l10n.description
+                            : '${l10n.description} ${l10n.descriptionBackground}',
                         textAlign: TextAlign.center,
                         style: muted,
                       ),
                       const SizedBox(height: 24),
-                      _DurationCard(controller: controller),
+                      _OptionsCard(controller: controller),
                       const SizedBox(height: 24),
                       Semantics(
-                        label: 'Tempo rimanente',
+                        label: l10n.timeLeft,
                         child: Text(
                           controller.remainingText,
                           textAlign: TextAlign.center,
@@ -70,7 +73,7 @@ class HomePage extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        controller.currentTitle,
+                        controller.current?.titleIn(languageCode) ?? '',
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -79,12 +82,16 @@ class HomePage extends StatelessWidget {
                       const SizedBox(height: 24),
                       FilledButton(
                         onPressed: controller.playPause,
-                        child: Text(controller.playPauseText),
+                        child: Text(switch (controller.status) {
+                          PlaybackStatus.playing => l10n.pause,
+                          PlaybackStatus.paused => l10n.resume,
+                          PlaybackStatus.stopped => l10n.play,
+                        }),
                       ),
                       const SizedBox(height: 12),
                       OutlinedButton(
                         onPressed: controller.isStopped ? null : controller.stop,
-                        child: const Text('Stop'),
+                        child: Text(l10n.stop),
                       ),
                       const SizedBox(height: 16),
                       Wrap(
@@ -109,51 +116,87 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class _DurationCard extends StatelessWidget {
-  const _DurationCard({required this.controller});
+class _OptionsCard extends StatelessWidget {
+  const _OptionsCard({required this.controller});
 
   final SleepController controller;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
+    // Locked while playing, but the choices stay highlighted: a disabled
+    // SegmentedButton would grey out the selection too.
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Durata',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            // Locked while music plays, but the chosen duration stays highlighted:
-            // a disabled SegmentedButton would grey out the selection too.
-            IgnorePointer(
-              ignoring: !controller.isStopped,
-              child: AnimatedOpacity(
-                opacity: controller.isStopped ? 1 : 0.6,
-                duration: const Duration(milliseconds: 200),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<SleepDuration>(
-                    segments: [
-                      for (final duration in SleepController.durations)
-                        ButtonSegment(value: duration, label: Text(duration.label)),
-                    ],
-                    selected: {controller.selectedDuration},
-                    showSelectedIcon: false,
-                    onSelectionChanged: (selection) =>
-                        controller.selectedDuration = selection.single,
-                  ),
+      child: IgnorePointer(
+        ignoring: !controller.isStopped,
+        child: AnimatedOpacity(
+          opacity: controller.isStopped ? 1 : 0.6,
+          duration: const Duration(milliseconds: 200),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _Choice<Sound>(
+                  title: l10n.listenTo,
+                  options: {Sound.music: l10n.music, Sound.noise: l10n.noise},
+                  selected: controller.sound,
+                  onSelected: (sound) => controller.sound = sound,
                 ),
-              ),
+                const SizedBox(height: 20),
+                _Choice<Duration>(
+                  title: l10n.duration,
+                  options: {
+                    for (final duration in SleepController.durations)
+                      duration: l10n.hours(duration.inHours),
+                  },
+                  selected: controller.selectedDuration,
+                  onSelected: (duration) => controller.selectedDuration = duration,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _Choice<T> extends StatelessWidget {
+  const _Choice({
+    required this.title,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String title;
+  final Map<T, String> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(
+        title,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+      ),
+      const SizedBox(height: 12),
+      SegmentedButton<T>(
+        segments: [
+          for (final MapEntry(:key, :value) in options.entries)
+            ButtonSegment(
+              value: key,
+              label: Text(value, textAlign: TextAlign.center),
+            ),
+        ],
+        selected: {selected},
+        showSelectedIcon: false,
+        onSelectionChanged: (selection) => onSelected(selection.single),
+      ),
+    ],
+  );
 }
