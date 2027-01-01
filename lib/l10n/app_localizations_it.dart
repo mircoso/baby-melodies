@@ -14,7 +14,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ninne nanne e rumori bianchi in riproduzione continua e casuale, per conciliare il sonno.';
 
   @override
-  String get descriptionBackground => 'Continuano anche con lo schermo bloccato.';
+  String get descriptionBackground =>
+      'Continuano anche con lo schermo bloccato.';
 
   @override
   String get listenTo => 'Cosa ascoltare';
@@ -61,15 +62,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get about => 'Informazioni';
 
   @override
-  String get close => 'Chiudi';
-
-  @override
-  String license(String version, String copyright) {
-    return 'Versione $version\n$copyright\n\nSoftware libero con licenza GNU AGPL v3 o successiva, distribuito senza alcuna garanzia.';
+  String version(String version) {
+    return 'Versione $version';
   }
 
   @override
-  String get advice => 'Tieni il volume basso e il dispositivo lontano dalla culla.';
+  String get thanks => 'Grazie a Mircoso Developer';
+
+  @override
+  String get license =>
+      'Software libero con licenza GNU AGPL v3 o successiva, distribuito senza alcuna garanzia.';
+
+  @override
+  String get advice =>
+      'Tieni il volume basso e il dispositivo lontano dalla culla.';
 
   @override
   String get sourceCode => 'Codice sorgente';

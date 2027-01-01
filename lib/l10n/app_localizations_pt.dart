@@ -61,15 +61,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get about => 'Informações';
 
   @override
-  String get close => 'Fechar';
-
-  @override
-  String license(String version, String copyright) {
-    return 'Versão $version\n$copyright\n\nSoftware livre com licença GNU AGPL v3 ou posterior, distribuído sem qualquer garantia.';
+  String version(String version) {
+    return 'Versão $version';
   }
 
   @override
-  String get advice => 'Mantenha o volume baixo e o dispositivo longe do berço.';
+  String get thanks => 'Obrigado a Mircoso Developer';
+
+  @override
+  String get license =>
+      'Software livre com licença GNU AGPL v3 ou posterior, distribuído sem qualquer garantia.';
+
+  @override
+  String get advice =>
+      'Mantenha o volume baixo e o dispositivo longe do berço.';
 
   @override
   String get sourceCode => 'Código-fonte';

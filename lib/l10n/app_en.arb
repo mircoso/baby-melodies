@@ -21,18 +21,16 @@
   "stop": "Stop",
   "donate": "Donate",
   "about": "About",
-  "close": "Close",
-  "license": "Version {version}\n{copyright}\n\nFree software under the GNU AGPL v3 or later, distributed without any warranty.",
-  "@license": {
+  "version": "Version {version}",
+  "@version": {
     "placeholders": {
       "version": {
-        "type": "String"
-      },
-      "copyright": {
         "type": "String"
       }
     }
   },
+  "thanks": "Thanks to Mircoso Developer",
+  "license": "Free software under the GNU AGPL v3 or later, distributed without any warranty.",
   "advice": "Keep the volume low and the device away from the cot.",
   "sourceCode": "Source code",
   "privacy": "Privacy",

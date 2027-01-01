@@ -37,6 +37,7 @@ flutter:
   assets:
     - assets/audio/
     - assets/noise/
+    - assets/images/
     - assets/fonts/LICENSE-Roboto.txt
   # Bundled so the web app never downloads fonts from Google's servers.
   fonts:

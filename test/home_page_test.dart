@@ -1,7 +1,7 @@
 import 'package:baby_melodies/controllers/sleep_controller.dart';
 import 'package:baby_melodies/l10n/app_localizations.dart';
 import 'package:baby_melodies/main.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
@@ -29,6 +29,11 @@ void main() {
       await tester.tap(find.text(l10n.about));
       await tester.pumpAndSettle();
       expect(find.text(l10n.advice), findsOneWidget);
+      expect(find.text(l10n.privacy), findsOneWidget);
+
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.play), findsOneWidget);
     });
   }
 

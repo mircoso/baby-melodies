@@ -64,6 +64,7 @@ assets/fonts/LICENSE-Roboto.txt
 assets/fonts/Roboto-Bold.ttf
 assets/fonts/Roboto-Medium.ttf
 assets/fonts/Roboto-Regular.ttf
+assets/images/icon.png
 assets/noise/Nel_Grembo.mp3
 assets/noise/Onde_del_Mare.mp3
 assets/noise/Pioggia.mp3
@@ -147,6 +148,7 @@ lib/services/web_audio_fix.dart
 lib/services/web_audio_fix_stub.dart
 lib/services/web_audio_fix_web.dart
 lib/ui/about_button.dart
+lib/ui/about_page.dart
 lib/ui/app_theme.dart
 lib/ui/home_page.dart
 package-lock.json

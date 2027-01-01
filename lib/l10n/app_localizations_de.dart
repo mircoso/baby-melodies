@@ -14,7 +14,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schlaflieder und weißes Rauschen in zufälliger Endlosschleife, zum sanften Einschlafen.';
 
   @override
-  String get descriptionBackground => 'Die Wiedergabe läuft auch bei gesperrtem Bildschirm weiter.';
+  String get descriptionBackground =>
+      'Die Wiedergabe läuft auch bei gesperrtem Bildschirm weiter.';
 
   @override
   String get listenTo => 'Was möchten Sie hören?';
@@ -61,15 +62,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get about => 'Informationen';
 
   @override
-  String get close => 'Schließen';
-
-  @override
-  String license(String version, String copyright) {
-    return 'Version $version\n$copyright\n\nFreie Software unter der GNU AGPL v3 oder neuer, ohne jede Gewährleistung.';
+  String version(String version) {
+    return 'Version $version';
   }
 
   @override
-  String get advice => 'Halten Sie die Lautstärke niedrig und das Gerät vom Bettchen fern.';
+  String get thanks => 'Dank an Mircoso Developer';
+
+  @override
+  String get license =>
+      'Freie Software unter der GNU AGPL v3 oder neuer, ohne jede Gewährleistung.';
+
+  @override
+  String get advice =>
+      'Halten Sie die Lautstärke niedrig und das Gerät vom Bettchen fern.';
 
   @override
   String get sourceCode => 'Quellcode';

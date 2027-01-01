@@ -66,7 +66,8 @@ import 'app_localizations_pt.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -74,7 +75,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -188,17 +190,23 @@ abstract class AppLocalizations {
   /// **'About'**
   String get about;
 
-  /// No description provided for @close.
+  /// No description provided for @version.
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get close;
+  /// **'Version {version}'**
+  String version(String version);
+
+  /// No description provided for @thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks to Mircoso Developer'**
+  String get thanks;
 
   /// No description provided for @license.
   ///
   /// In en, this message translates to:
-  /// **'Version {version}\n{copyright}\n\nFree software under the GNU AGPL v3 or later, distributed without any warranty.'**
-  String license(String version, String copyright);
+  /// **'Free software under the GNU AGPL v3 or later, distributed without any warranty.'**
+  String get license;
 
   /// No description provided for @advice.
   ///
@@ -225,7 +233,8 @@ abstract class AppLocalizations {
   String get thirdParty;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -234,8 +243,14 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['de', 'en', 'es', 'fr', 'it', 'pt'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'pt',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -14,7 +14,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Berceuses et bruits blancs en lecture continue et aléatoire, pour favoriser le sommeil.';
 
   @override
-  String get descriptionBackground => 'La lecture continue même avec l\'écran verrouillé.';
+  String get descriptionBackground =>
+      'La lecture continue même avec l\'écran verrouillé.';
 
   @override
   String get listenTo => 'Que voulez-vous écouter ?';
@@ -61,15 +62,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get about => 'Informations';
 
   @override
-  String get close => 'Fermer';
-
-  @override
-  String license(String version, String copyright) {
-    return 'Version $version\n$copyright\n\nLogiciel libre sous licence GNU AGPL v3 ou ultérieure, distribué sans aucune garantie.';
+  String version(String version) {
+    return 'Version $version';
   }
 
   @override
-  String get advice => 'Gardez un volume bas et éloignez l\'appareil du berceau.';
+  String get thanks => 'Merci à Mircoso Developer';
+
+  @override
+  String get license =>
+      'Logiciel libre sous licence GNU AGPL v3 ou ultérieure, distribué sans aucune garantie.';
+
+  @override
+  String get advice =>
+      'Gardez un volume bas et éloignez l\'appareil du berceau.';
 
   @override
   String get sourceCode => 'Code source';

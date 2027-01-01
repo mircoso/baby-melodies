@@ -14,7 +14,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lullabies and white noise, shuffled and played non-stop, to help your little one fall asleep.';
 
   @override
-  String get descriptionBackground => 'It keeps playing with the screen locked.';
+  String get descriptionBackground =>
+      'It keeps playing with the screen locked.';
 
   @override
   String get listenTo => 'What to play';
@@ -61,12 +62,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get about => 'About';
 
   @override
-  String get close => 'Close';
+  String version(String version) {
+    return 'Version $version';
+  }
 
   @override
-  String license(String version, String copyright) {
-    return 'Version $version\n$copyright\n\nFree software under the GNU AGPL v3 or later, distributed without any warranty.';
-  }
+  String get thanks => 'Thanks to Mircoso Developer';
+
+  @override
+  String get license =>
+      'Free software under the GNU AGPL v3 or later, distributed without any warranty.';
 
   @override
   String get advice => 'Keep the volume low and the device away from the cot.';
