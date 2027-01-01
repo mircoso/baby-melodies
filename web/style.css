@@ -1,4 +1,4 @@
-/* First paint, before Flutter draws the page; also used by privacy.html. */
+/* First paint, before Flutter draws the page; also used by the other pages. */
 :root { color-scheme: light dark; --bg: #f5f3ff; --fg: #1e1b4b; --link: #4338ca; }
 @media (prefers-color-scheme: dark) { :root { --bg: #1e1b4b; --fg: #c7d2fe; --link: #fde68a; } }
 html, body { background: var(--bg); color: var(--fg); }
@@ -13,3 +13,9 @@ main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; font: 16px/1.6
 /* Hyphenated, so justified lines have no wide gaps on a phone. */
 section p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 main a { color: var(--link); }
+
+.logo { display: block; margin: 0 auto; border-radius: 22%; }
+h1, h2 { line-height: 1.25; text-wrap: balance; }
+.logo + h1 { text-align: center; }
+.open { display: block; width: fit-content; margin: 24px auto; padding: 12px 28px; border-radius: 999px; background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none; }
+footer { margin-top: 32px; }

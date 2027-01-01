@@ -37,7 +37,7 @@ cd tool/audio && npm install && npm run build
 
 ## Pubblicazione su Cloudflare
 
-Il sito è fatto di file statici su Cloudflare Workers; `worker/audio.js` aggiunge solo le richieste parziali dell'audio, necessarie a Safari. Chi pubblica una propria copia deve cambiare il dominio in `wrangler.jsonc` e gli indirizzi in `lib/app_info.dart`.
+Il sito è fatto di file statici su Cloudflare Workers; `worker/audio.js` aggiunge solo le richieste parziali dell'audio, necessarie a Safari. Chi pubblica una propria copia deve cambiare il dominio in `wrangler.jsonc`, `web/index.html`, `web/privacy.html` e `tool/pages.mjs`, e gli indirizzi in `lib/app_info.dart`.
 
 ```bash
 npm install
@@ -53,7 +53,11 @@ npm run build && npm run deploy
 
 L'app è pensata per i bambini piccoli: non contiene pubblicità.
 
-`web/_headers` imposta una Content-Security-Policy che blocca ogni risorsa esterna: nessun font, script o contatore viene caricato da altri siti.
+`web/_headers` imposta una Content-Security-Policy che blocca ogni risorsa esterna: nessun font o script viene caricato da altri siti. L'unica eccezione è il contatore delle visite.
+
+Il sito ufficiale conta le visite in forma anonima con [GoatCounter](https://www.goatcounter.com) (`web/stats.js`): niente cookie, niente dati personali. Le copie pubblicate altrove non lo contattano.
+
+Le pagine di presentazione nelle sei lingue e la mappa del sito nascono da `tool/pages.mjs`. In `web/` ci sono anche i file con cui Google, Bing e IndexNow riconoscono il proprietario del sito ufficiale: chi pubblica una propria copia deve toglierli.
 
 ## Sostieni il progetto
 

@@ -4,13 +4,25 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Baby Melodies – Ninne nanne con timer</title>
+  <title>Baby Melodies – Ninne nanne e rumori bianchi con timer</title>
   <meta name="description" content="Ninne nanne e rumori bianchi per dormire, con timer di spegnimento. Gratis e open source, senza registrazione.">
+  <link rel="canonical" href="https://babymelodies.mircoso.com/">
+  <link rel="alternate" hreflang="it" href="https://babymelodies.mircoso.com/it/">
+  <link rel="alternate" hreflang="en" href="https://babymelodies.mircoso.com/en/">
+  <link rel="alternate" hreflang="fr" href="https://babymelodies.mircoso.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://babymelodies.mircoso.com/es/">
+  <link rel="alternate" hreflang="de" href="https://babymelodies.mircoso.com/de/">
+  <link rel="alternate" hreflang="pt" href="https://babymelodies.mircoso.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://babymelodies.mircoso.com/">
   <meta name="theme-color" content="#F5F3FF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1E1B4B" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Baby Melodies">
-  <meta property="og:description" content="Ninne nanne con timer di spegnimento. Gratis e open source.">
+  <meta property="og:description" content="Ninne nanne e rumori bianchi con timer di spegnimento. Gratis, open source e senza pubblicità.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://babymelodies.mircoso.com/">
+  <meta property="og:image" content="https://babymelodies.mircoso.com/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Baby Melodies">
@@ -19,10 +31,31 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
   <script src="pwa.js" defer></script>
+  <script src="stats.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Baby Melodies",
+    "url": "https://babymelodies.mircoso.com/",
+    "image": "https://babymelodies.mircoso.com/icons/Icon-512.png",
+    "description": "Ninne nanne e rumori bianchi per dormire, con timer di spegnimento.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["it", "en", "fr", "es", "de", "pt"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "author": { "@type": "Person", "name": "Mirco Solato", "url": "https://mircoso.com/" }
+  }
+  </script>
 </head>
 <body class="app">
   <div id="app"><p id="loading">…</p></div>
-  <noscript>Per usare Baby Melodies serve JavaScript. / Baby Melodies needs JavaScript.</noscript>
+  <noscript>
+    <h1>Baby Melodies</h1>
+    <p>Per usare Baby Melodies serve JavaScript. / Baby Melodies needs JavaScript.</p>
+    <p><a href="it/">Italiano</a> · <a href="en/">English</a> · <a href="fr/">Français</a> · <a href="es/">Español</a> · <a href="de/">Deutsch</a> · <a href="pt/">Português</a></p>
+  </noscript>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
