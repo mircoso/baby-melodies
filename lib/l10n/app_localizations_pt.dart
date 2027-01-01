@@ -26,6 +26,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get noise => 'Ruído branco';
 
   @override
+  String get addNoises => 'Adicionar também:';
+
+  @override
   String get duration => 'Duração';
 
   @override

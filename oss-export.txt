@@ -65,11 +65,15 @@ assets/fonts/Roboto-Bold.ttf
 assets/fonts/Roboto-Medium.ttf
 assets/fonts/Roboto-Regular.ttf
 assets/images/icon.png
+assets/noise/Cascata.mp3
+assets/noise/Foglie.mp3
+assets/noise/Grilli.mp3
 assets/noise/Nel_Grembo.mp3
 assets/noise/Onde_del_Mare.mp3
 assets/noise/Pioggia.mp3
-assets/noise/Rumore_Bianco.mp3
-assets/noise/Rumore_Marrone.mp3
+assets/noise/Pioggia_sul_Tetto.mp3
+assets/noise/Ruscello.mp3
+assets/noise/Vento.mp3
 ios/.gitignore
 ios/Flutter/AppFrameworkInfo.plist
 ios/Flutter/Debug.xcconfig
@@ -139,6 +143,7 @@ lib/main.dart
 lib/models/melody.dart
 lib/services/app_language.dart
 lib/services/baby_audio_handler.dart
+lib/services/extra_noises.dart
 lib/services/melody_catalog.dart
 lib/services/melody_player.dart
 lib/services/noise_catalog.dart

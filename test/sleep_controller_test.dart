@@ -80,8 +80,31 @@ void main() {
       for (var i = 1; i < noiseCatalog.length; i++) {
         player.end();
       }
-      expect(player.played.toSet(), noiseCatalog.toSet());
+      expect(player.played.toSet(), noiseCatalog.where((noise) => !noise.optional).toSet());
     });
+  });
+
+  test('optional noises play only once added', () {
+    final saved = <Set<String>>[];
+    fakeAsync((time) {
+      final controller = SleepController(player, onExtraNoisesChanged: saved.add)
+        ..sound = Sound.noise;
+      final extra = controller.optionalNoises.first;
+      controller.setAdded(extra, true);
+      tap(controller, time);
+      for (var i = 1; i < noiseCatalog.length; i++) {
+        player.end();
+      }
+      expect(player.played, contains(extra));
+      expect(player.played, isNot(contains(controller.optionalNoises.last)));
+
+      controller.setAdded(extra, false);
+      expect(controller.isAdded(extra), isTrue, reason: 'locked while playing');
+      controller.dispose();
+    });
+    expect(saved, [
+      {noiseCatalog.firstWhere((noise) => noise.optional).fileName},
+    ]);
   });
 
   test('sound cannot change while playing', () {

@@ -19,15 +19,13 @@ enum Sound { music, noise }
 class SleepController extends ChangeNotifier {
   SleepController(
     this._player, {
-    List<Melody> melodies = melodyCatalog,
-    List<Melody> noises = noiseCatalog,
-    Random? random,
+    this._melodies = melodyCatalog,
+    this._noises = noiseCatalog,
+    this._random,
+    Set<String> extraNoises = const {},
+    this._onExtraNoisesChanged,
     this._requestPermissions,
-  }) : _sizes = {Sound.music: melodies.length, Sound.noise: noises.length},
-       _playlists = {
-         Sound.music: ShufflePlaylist(melodies, random: random),
-         Sound.noise: ShufflePlaylist(noises, random: random),
-       } {
+  }) : _extraNoises = {...extraNoises} {
     _subscriptions = [
       _player.melodyEnded.listen((_) => _onMelodyEnded()),
       _player.melodyFailed.listen((_) => _onMelodyFailed()),
@@ -39,13 +37,20 @@ class SleepController extends ChangeNotifier {
   static const durations = [Duration(hours: 1), Duration(hours: 2), Duration(hours: 3)];
 
   final MelodyPlayer _player;
-  final Map<Sound, int> _sizes;
-  final Map<Sound, ShufflePlaylist<Melody>> _playlists;
+  final List<Melody> _melodies;
+  final List<Melody> _noises;
+  final Random? _random;
+
+  /// File names of the optional noises the user added.
+  final Set<String> _extraNoises;
+  final void Function(Set<String> fileNames)? _onExtraNoisesChanged;
   final Future<void> Function()? _requestPermissions;
   final SleepTimer _sleepTimer = SleepTimer();
   late final List<StreamSubscription<Object?>> _subscriptions;
   Timer? _ticker;
   int _consecutiveFailures = 0;
+  List<Melody> _tracks = const [];
+  late ShufflePlaylist<Melody> _playlist;
 
   Sound _sound = Sound.music;
   Duration _selectedDuration = durations.first;
@@ -61,6 +66,20 @@ class SleepController extends ChangeNotifier {
     }
 
     _sound = value;
+    notifyListeners();
+  }
+
+  Iterable<Melody> get optionalNoises => _noises.where((noise) => noise.optional);
+
+  bool isAdded(Melody noise) => _extraNoises.contains(noise.fileName);
+
+  void setAdded(Melody noise, bool added) {
+    if (!isStopped || added == isAdded(noise)) {
+      return;
+    }
+
+    added ? _extraNoises.add(noise.fileName) : _extraNoises.remove(noise.fileName);
+    _onExtraNoisesChanged?.call({..._extraNoises});
     notifyListeners();
   }
 
@@ -101,7 +120,14 @@ class SleepController extends ChangeNotifier {
         }
 
         _sleepTimer.start(_selectedDuration);
-        _playlists[_sound]!.reset();
+        _tracks = switch (_sound) {
+          Sound.music => _melodies,
+          Sound.noise => [
+            for (final noise in _noises)
+              if (!noise.optional || isAdded(noise)) noise,
+          ],
+        };
+        _playlist = ShufflePlaylist(_tracks, random: _random);
         _consecutiveFailures = 0;
         _status = PlaybackStatus.playing;
         _playNext();
@@ -138,7 +164,7 @@ class SleepController extends ChangeNotifier {
   }
 
   void _playNext() {
-    final melody = _playlists[_sound]!.next();
+    final melody = _playlist.next();
     _current = melody;
     unawaited(_player.playMelody(melody));
   }
@@ -196,7 +222,7 @@ class SleepController extends ChangeNotifier {
 
   void _onMelodyFailed() {
     // Skip a broken file, but give up if nothing in the catalog plays.
-    if (_status != PlaybackStatus.playing || ++_consecutiveFailures >= _sizes[_sound]!) {
+    if (_status != PlaybackStatus.playing || ++_consecutiveFailures >= _tracks.length) {
       stop();
       return;
     }

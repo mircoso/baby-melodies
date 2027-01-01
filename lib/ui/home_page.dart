@@ -56,7 +56,7 @@ class HomePage extends StatelessWidget {
                         kIsWeb
                             ? l10n.description
                             : '${l10n.description} ${l10n.descriptionBackground}',
-                        textAlign: TextAlign.justify,
+                        textAlign: TextAlign.center,
                         style: muted,
                       ),
                       const SizedBox(height: 24),
@@ -128,6 +128,7 @@ class _OptionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final languageCode = Localizations.localeOf(context).languageCode;
 
     // Locked while playing, but the choices stay highlighted: a disabled
     // SegmentedButton would grey out the selection too.
@@ -148,6 +149,26 @@ class _OptionsCard extends StatelessWidget {
                   selected: controller.sound,
                   onSelected: (sound) => controller.sound = sound,
                 ),
+                if (controller.sound == Sound.noise) ...[
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(l10n.addNoises),
+                      for (final noise in controller.optionalNoises)
+                        FilterChip(
+                          label: Text(noise.titleIn(languageCode)),
+                          selected: controller.isAdded(noise),
+                          // Same look as the buttons above, and no check mark that moves the row.
+                          showCheckmark: false,
+                          shape: const StadiumBorder(),
+                          side: BorderSide(color: Theme.of(context).colorScheme.outline),
+                          onSelected: (added) => controller.setAdded(noise, added),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 20),
                 _Choice<Duration>(
                   title: l10n.duration,

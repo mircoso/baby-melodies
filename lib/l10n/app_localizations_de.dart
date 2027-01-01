@@ -27,6 +27,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noise => 'Rauschen';
 
   @override
+  String get addNoises => 'Auch abspielen:';
+
+  @override
   String get duration => 'Dauer';
 
   @override

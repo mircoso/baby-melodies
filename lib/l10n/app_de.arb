@@ -5,6 +5,7 @@
   "listenTo": "Was möchten Sie hören?",
   "music": "Musik",
   "noise": "Rauschen",
+  "addNoises": "Auch abspielen:",
   "duration": "Dauer",
   "hours": "{count, plural, =1{1 Stunde} other{{count} Stunden}}",
   "timeLeft": "Verbleibende Zeit",

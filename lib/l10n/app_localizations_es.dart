@@ -27,6 +27,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get noise => 'Ruido blanco';
 
   @override
+  String get addNoises => 'Añadir también:';
+
+  @override
   String get duration => 'Duración';
 
   @override

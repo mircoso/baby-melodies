@@ -1,6 +1,12 @@
 /// A lullaby or a noise bundled with the app, by default under `assets/audio/`.
 class Melody {
-  const Melody(this.fileName, this.title, {this.translations = const {}, this.folder = 'audio'});
+  const Melody(
+    this.fileName,
+    this.title, {
+    this.translations = const {},
+    this.folder = 'audio',
+    this.optional = false,
+  });
 
   final String fileName;
 
@@ -10,6 +16,9 @@ class Melody {
   /// Titles in other languages, by language code.
   final Map<String, String> translations;
   final String folder;
+
+  /// Played only if the user adds it.
+  final bool optional;
 
   String get assetPath => 'assets/$folder/$fileName';
 

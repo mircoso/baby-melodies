@@ -8,6 +8,7 @@ import 'controllers/sleep_controller.dart';
 import 'l10n/app_localizations.dart';
 import 'services/app_language.dart';
 import 'services/baby_audio_handler.dart';
+import 'services/extra_noises.dart';
 import 'services/web_audio_fix.dart';
 import 'ui/app_theme.dart';
 import 'ui/home_page.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
 
   final language = AppLanguage();
   await language.load();
+  final extraNoises = await ExtraNoises.load();
 
   final handler = await AudioService.init(
     builder: () => BabyAudioHandler(language),
@@ -40,7 +42,16 @@ Future<void> main() async {
     ),
   );
 
-  runApp(BabyMelodiesApp(controller: SleepController(handler), language: language));
+  runApp(
+    BabyMelodiesApp(
+      controller: SleepController(
+        handler,
+        extraNoises: extraNoises,
+        onExtraNoisesChanged: ExtraNoises.save,
+      ),
+      language: language,
+    ),
+  );
 }
 
 class BabyMelodiesApp extends StatelessWidget {

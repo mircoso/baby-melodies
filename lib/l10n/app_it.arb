@@ -5,6 +5,7 @@
   "listenTo": "Cosa ascoltare",
   "music": "Musica",
   "noise": "Rumori bianchi",
+  "addNoises": "Aggiungi anche:",
   "duration": "Durata",
   "hours": "{count, plural, =1{1 ora} other{{count} ore}}",
   "timeLeft": "Tempo rimanente",

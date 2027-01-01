@@ -136,6 +136,12 @@ abstract class AppLocalizations {
   /// **'White noise'**
   String get noise;
 
+  /// No description provided for @addNoises.
+  ///
+  /// In en, this message translates to:
+  /// **'Also include:'**
+  String get addNoises;
+
   /// No description provided for @duration.
   ///
   /// In en, this message translates to:

@@ -5,6 +5,7 @@
   "listenTo": "What to play",
   "music": "Music",
   "noise": "White noise",
+  "addNoises": "Also include:",
   "duration": "Duration",
   "hours": "{count, plural, =1{1 hour} other{{count} hours}}",
   "@hours": {

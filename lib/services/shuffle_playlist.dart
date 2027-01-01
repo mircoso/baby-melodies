@@ -29,13 +29,6 @@ class ShufflePlaylist<T> {
     return item;
   }
 
-  /// Forgets the current round so the next call starts a fresh shuffle.
-  void reset() {
-    _queue.clear();
-    _hasLast = false;
-    _last = null;
-  }
-
   void _refill() {
     final round = List<T>.of(_items)..shuffle(_random);
 
