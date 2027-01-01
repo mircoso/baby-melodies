@@ -1,0 +1,8 @@
+{
+  "name": "baby-melodies-audio",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": { "build": "node build.mjs ../../assets/audio" },
+  "devDependencies": { "@breezystack/lamejs": "1.2.7" }
+}

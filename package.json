@@ -1,0 +1,11 @@
+{
+  "name": "baby-melodies-deploy",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "build": "flutter build web --release --csp --no-web-resources-cdn && node tool/finish-web.mjs",
+    "preview": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

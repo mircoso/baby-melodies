@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Melodies – Ninne nanne con timer</title>
+  <meta name="description" content="Ninne nanne in riproduzione casuale con timer di spegnimento. Gratis e open source, senza registrazione.">
+  <meta name="theme-color" content="#F5F3FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1E1B4B" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Baby Melodies">
+  <meta property="og:description" content="Ninne nanne con timer di spegnimento. Gratis e open source.">
+  <meta property="og:type" content="website">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Baby Melodies">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script src="pwa.js" defer></script>
+</head>
+<body class="app">
+  <div id="app"><p id="loading">Caricamento…</p></div>
+  <noscript>Per usare Baby Melodies serve JavaScript.</noscript>
+  <!-- ads -->
+  <aside id="ad" data-host="{{host}}" hidden>
+    Annunci
+    <ins class="adsbygoogle" data-ad-client="{{client}}" data-ad-slot="{{slot}}"></ins>
+  </aside>
+  <script src="ads.js" defer></script>
+  <!-- /ads -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

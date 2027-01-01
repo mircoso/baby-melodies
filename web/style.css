@@ -1,0 +1,15 @@
+/* First paint, before Flutter draws the page; also used by privacy.html. */
+:root { color-scheme: light dark; --bg: #f5f3ff; --fg: #1e1b4b; --link: #4338ca; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1e1b4b; --fg: #c7d2fe; --link: #fde68a; } }
+html, body { background: var(--bg); color: var(--fg); }
+
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
+#app { position: relative; flex: 1; min-height: 0; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; font: 16px system-ui, sans-serif; }
+/* Kept apart from the app's buttons, so nobody taps the ad by mistake. */
+#ad { flex: none; margin-top: 16px; padding: 4px 0; border-top: 1px solid #6366f1; text-align: center; font: 11px system-ui, sans-serif; }
+#ad[hidden] { display: none; }
+#ad ins { display: block; width: 100%; max-width: 728px; height: 90px; margin: 4px auto 0; }
+
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; font: 16px/1.6 system-ui, sans-serif; }
+main a { color: var(--link); }
