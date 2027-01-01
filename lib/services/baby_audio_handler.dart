@@ -2,11 +2,10 @@ import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart' show basicLocaleListResolution;
 import 'package:just_audio/just_audio.dart';
 
-import '../l10n/app_localizations.dart';
 import '../models/melody.dart';
+import 'app_language.dart';
 import 'melody_player.dart';
 
 /// Plays melodies with just_audio and publishes them through audio_service,
@@ -16,7 +15,7 @@ import 'melody_player.dart';
 /// While playing, audio_service keeps the foreground service alive; [stop]
 /// moves the state to idle, which stops the service and removes the notification.
 class BabyAudioHandler extends BaseAudioHandler implements MelodyPlayer {
-  BabyAudioHandler() {
+  BabyAudioHandler(this._language) {
     _player.playbackEventStream.listen(
       (_) => _broadcastState(),
       onError: (Object error, StackTrace _) => _failed.add(error.toString()),
@@ -32,6 +31,7 @@ class BabyAudioHandler extends BaseAudioHandler implements MelodyPlayer {
     });
   }
 
+  final AppLanguage _language;
   final AudioPlayer _player = AudioPlayer();
   final _ended = StreamController<void>.broadcast();
   final _failed = StreamController<String>.broadcast();
@@ -50,16 +50,14 @@ class BabyAudioHandler extends BaseAudioHandler implements MelodyPlayer {
   @override
   Stream<void> get stopRequested => _stopRequested.stream;
 
-  /// The notification has no BuildContext to read the app's language from.
-  String get _languageCode => basicLocaleListResolution(
-    PlatformDispatcher.instance.locales,
-    AppLocalizations.supportedLocales,
-  ).languageCode;
-
   @override
   Future<void> playMelody(Melody melody) async {
     mediaItem.add(
-      MediaItem(id: melody.fileName, title: melody.titleIn(_languageCode), artist: 'Baby Melodies'),
+      MediaItem(
+        id: melody.fileName,
+        title: melody.titleIn(_language.code),
+        artist: 'Baby Melodies',
+      ),
     );
     try {
       final duration = kIsWeb

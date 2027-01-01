@@ -42,19 +42,15 @@ function pinkFilter() {
 
 // Each noise returns a function that gives the sample at second t.
 const NOISES = [
-  { file: 'Rumore_Bianco.mp3', rms: 0.07, make(white) {
+  { file: 'Rumore_Bianco.mp3', seed: 1, rms: 0.07, make(white) {
     const soft = lowpass(9000);
     return () => soft(white());
   } },
-  { file: 'Rumore_Rosa.mp3', rms: 0.1, make(white) {
-    const pink = pinkFilter(), cut = highpass(40);
-    return () => cut(pink(white()));
-  } },
-  { file: 'Rumore_Marrone.mp3', rms: 0.14, make(white) {
+  { file: 'Rumore_Marrone.mp3', seed: 3, rms: 0.14, make(white) {
     const brown = lowpass(60), soft = lowpass(900), cut = highpass(35);
     return () => cut(soft(brown(white())));
   } },
-  { file: 'Pioggia.mp3', rms: 0.09, make(white, random) {
+  { file: 'Pioggia.mp3', seed: 4, rms: 0.09, make(white, random) {
     const pink = pinkFilter(), body = highpass(500), soft = lowpass(6000), drop = lowpass(4500);
     let level = 0, fall = 0;
     return (t) => {
@@ -67,7 +63,7 @@ const NOISES = [
       return soft(body(pink(white()))) * shower + drop(white() * level) * 0.5;
     };
   } },
-  { file: 'Onde_del_Mare.mp3', rms: 0.11, make(white) {
+  { file: 'Onde_del_Mare.mp3', seed: 5, rms: 0.11, make(white) {
     const deep = lowpass(220), wash = pinkFilter(), foam = highpass(900), cut = highpass(40);
     return (t) => {
       // Two swells of different length, so the waves never sound like a loop.
@@ -77,7 +73,7 @@ const NOISES = [
       return cut(deep(noise) * (0.9 + 1.2 * wave) + noise * 0.45 * wave + foam(noise) * 0.35 * wave ** 2);
     };
   } },
-  { file: 'Nel_Grembo.mp3', rms: 0.14, make(white) {
+  { file: 'Nel_Grembo.mp3', seed: 6, rms: 0.14, make(white) {
     // Muffled blood flow with a calm heartbeat at 66 beats per minute.
     const a = lowpass(320), b = lowpass(320), pink = pinkFilter(), cut = highpass(35);
     const beat = (s, at, hz, gain) => (s < at ? 0 : gain * Math.sin(TAU * hz * (s - at)) * Math.exp(-(s - at) / 0.055) * Math.min(1, (s - at) / 0.012));
@@ -91,9 +87,9 @@ const NOISES = [
 
 const [target = '.', ...only] = process.argv.slice(2);
 mkdirSync(target, { recursive: true });
-NOISES.forEach(({ file, rms, make }, index) => {
+NOISES.forEach(({ file, seed, rms, make }) => {
   if (only.length && !only.includes(file)) return;
-  const random = randomSource(index + 1);
+  const random = randomSource(seed);
   const next = make(() => random() + random() + random() - 1.5, random);
   const samples = new Float32Array(RATE * SECONDS);
   let sum = 0;

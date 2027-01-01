@@ -4,12 +4,15 @@ import 'package:flutter/services.dart';
 
 import '../controllers/sleep_controller.dart';
 import '../l10n/app_localizations.dart';
+import '../services/app_language.dart';
 import 'about_button.dart';
+import 'language_button.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key, required this.controller});
+  const HomePage({super.key, required this.controller, required this.language});
 
   final SleepController controller;
+  final AppLanguage language;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +56,7 @@ class HomePage extends StatelessWidget {
                         kIsWeb
                             ? l10n.description
                             : '${l10n.description} ${l10n.descriptionBackground}',
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.justify,
                         style: muted,
                       ),
                       const SizedBox(height: 24),
@@ -104,6 +107,7 @@ class HomePage extends StatelessWidget {
                           const AboutButton(),
                         ],
                       ),
+                      Center(child: LanguageButton(language: language)),
                     ],
                   ),
                 ),

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'controllers/sleep_controller.dart';
 import 'l10n/app_localizations.dart';
+import 'services/app_language.dart';
 import 'services/baby_audio_handler.dart';
 import 'services/web_audio_fix.dart';
 import 'ui/app_theme.dart';
@@ -24,8 +25,11 @@ Future<void> main() async {
   final session = await AudioSession.instance;
   await session.configure(const AudioSessionConfiguration.music());
 
+  final language = AppLanguage();
+  await language.load();
+
   final handler = await AudioService.init(
-    builder: BabyAudioHandler.new,
+    builder: () => BabyAudioHandler(language),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'com.mircoso.babymelodies.playback',
       androidNotificationChannelName: 'Riproduzione',
@@ -36,24 +40,29 @@ Future<void> main() async {
     ),
   );
 
-  runApp(BabyMelodiesApp(controller: SleepController(handler)));
+  runApp(BabyMelodiesApp(controller: SleepController(handler), language: language));
 }
 
 class BabyMelodiesApp extends StatelessWidget {
-  const BabyMelodiesApp({super.key, required this.controller});
+  const BabyMelodiesApp({super.key, required this.controller, required this.language});
 
   final SleepController controller;
+  final AppLanguage language;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Baby Melodies',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: HomePage(controller: controller),
+    return ValueListenableBuilder(
+      valueListenable: language,
+      builder: (context, locale, _) => MaterialApp(
+        title: 'Baby Melodies',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: HomePage(controller: controller, language: language),
+      ),
     );
   }
 }

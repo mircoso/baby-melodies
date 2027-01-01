@@ -15,18 +15,6 @@ const noiseCatalog = <Melody>[
     },
   ),
   Melody(
-    'Rumore_Rosa.mp3',
-    'Rumore rosa',
-    folder: 'noise',
-    translations: {
-      'en': 'Pink noise',
-      'fr': 'Bruit rose',
-      'es': 'Ruido rosa',
-      'de': 'Rosa Rauschen',
-      'pt': 'Ruído rosa',
-    },
-  ),
-  Melody(
     'Rumore_Marrone.mp3',
     'Rumore marrone',
     folder: 'noise',

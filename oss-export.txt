@@ -70,7 +70,6 @@ assets/noise/Onde_del_Mare.mp3
 assets/noise/Pioggia.mp3
 assets/noise/Rumore_Bianco.mp3
 assets/noise/Rumore_Marrone.mp3
-assets/noise/Rumore_Rosa.mp3
 ios/.gitignore
 ios/Flutter/AppFrameworkInfo.plist
 ios/Flutter/Debug.xcconfig
@@ -138,6 +137,7 @@ lib/l10n/app_localizations_pt.dart
 lib/l10n/app_pt.arb
 lib/main.dart
 lib/models/melody.dart
+lib/services/app_language.dart
 lib/services/baby_audio_handler.dart
 lib/services/melody_catalog.dart
 lib/services/melody_player.dart
@@ -151,6 +151,7 @@ lib/ui/about_button.dart
 lib/ui/about_page.dart
 lib/ui/app_theme.dart
 lib/ui/home_page.dart
+lib/ui/language_button.dart
 package-lock.json
 package.json
 pubspec.lock

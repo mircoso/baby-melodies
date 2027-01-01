@@ -12,7 +12,10 @@ if (location.hostname === box.dataset.host) {
     de: ['Anzeigen', 'Datenschutzoptionen'],
     pt: ['Anúncios', 'Opções de privacidade'],
   };
-  const language = navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === 'en' || texts[l]);
+  // The language picked in the app comes first.
+  let picked = '';
+  try { picked = JSON.parse(localStorage.getItem('flutter.language')) ?? ''; } catch {}
+  const language = [picked, ...navigator.languages].map((l) => l.slice(0, 2)).find((l) => l === 'en' || texts[l]);
   const [label, choices] = texts[language] ?? ['Advertisements', 'Privacy choices'];
   box.querySelector('span').textContent = label;
   box.querySelector('button').textContent = choices;

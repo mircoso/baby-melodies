@@ -15,4 +15,6 @@ html, body { background: var(--bg); color: var(--fg); }
 section { padding-top: 16px; }
 
 main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; font: 16px/1.6 system-ui, sans-serif; }
+/* Hyphenated, so justified lines have no wide gaps on a phone. */
+section p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
 main a { color: var(--link); }

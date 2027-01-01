@@ -21,6 +21,7 @@ dependencies:
   # Pinned: lib/services/web_audio_fix_web.dart works around a bug of this version.
   just_audio_platform_interface: 4.6.0
   just_audio_web: 0.4.16
+  shared_preferences: ^2.5.5
   url_launcher: ^6.3.3
 
 dev_dependencies:
