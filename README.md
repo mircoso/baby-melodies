@@ -61,7 +61,7 @@ Le pagine di presentazione nelle sei lingue e la mappa del sito nascono da `tool
 
 ## Sostieni il progetto
 
-[♥ Dona con PayPal](https://paypal.me/MircoSolato)
+[♥ Dona su Ko-fi](https://ko-fi.com/mircoso)
 
 ## Licenza
 

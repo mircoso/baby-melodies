@@ -20,7 +20,7 @@ class AboutButton extends StatelessWidget {
   );
 }
 
-/// Opens the author's PayPal page.
+/// Opens the author's Ko-fi page.
 class DonateButton extends StatelessWidget {
   const DonateButton({super.key});
 
