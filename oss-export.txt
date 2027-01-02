@@ -142,6 +142,9 @@ lib/main.dart
 lib/models/melody.dart
 lib/services/app_language.dart
 lib/services/baby_audio_handler.dart
+lib/services/background_update.dart
+lib/services/background_update_stub.dart
+lib/services/background_update_web.dart
 lib/services/extra_noises.dart
 lib/services/melody_catalog.dart
 lib/services/melody_player.dart

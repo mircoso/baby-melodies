@@ -1,14 +1,31 @@
 // Offline cache. VERSION and FILES are filled in by tool/finish-web.mjs: every
-// release gets its own cache, which takes over once the old pages are closed.
+// release gets its own cache, which takes over once the old pages are closed or
+// when pwa.js says that the app is idle.
 const VERSION = 'dev';
 const FILES = [];
 
 const CACHE = `baby-melodies-${VERSION}`;
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) =>
-    cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map((file) => new Request(file, { cache: 'reload' })));
+    await addRenderer(cache);
+  })());
 });
+
+// The renderer is not in FILES: get the new copy of the files this browser was
+// using, or the first start after an update would not work offline.
+async function addRenderer(cache) {
+  for (const name of await caches.keys()) {
+    if (!name.startsWith('baby-melodies-') || name === CACHE) continue;
+    for (const { url } of await (await caches.open(name)).keys()) {
+      if (!url.includes('/canvaskit/')) continue;
+      // A file that no longer exists is not needed by this version.
+      await cache.add(new Request(url, { cache: 'reload' })).catch(() => {});
+    }
+  }
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -21,6 +38,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   event.waitUntil((async () => {
+    if (event.data === 'activate') {
+      // Another open page may be playing with the old files.
+      const pages = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      if (pages.length === 1) await self.skipWaiting();
+      return;
+    }
     const cache = await caches.open(CACHE);
     for (const url of event.data) {
       if (new URL(url).origin === location.origin && !(await cache.match(url))) await cache.add(url);

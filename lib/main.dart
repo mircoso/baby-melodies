@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'controllers/sleep_controller.dart';
 import 'l10n/app_localizations.dart';
 import 'services/app_language.dart';
+import 'services/background_update.dart';
 import 'services/baby_audio_handler.dart';
 import 'services/extra_noises.dart';
 import 'services/web_audio_fix.dart';
@@ -42,16 +43,14 @@ Future<void> main() async {
     ),
   );
 
-  runApp(
-    BabyMelodiesApp(
-      controller: SleepController(
-        handler,
-        extraNoises: extraNoises,
-        onExtraNoisesChanged: ExtraNoises.save,
-      ),
-      language: language,
-    ),
+  final controller = SleepController(
+    handler,
+    extraNoises: extraNoises,
+    onExtraNoisesChanged: ExtraNoises.save,
   );
+  allowBackgroundUpdates(controller);
+
+  runApp(BabyMelodiesApp(controller: controller, language: language));
 }
 
 class BabyMelodiesApp extends StatelessWidget {

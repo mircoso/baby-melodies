@@ -23,6 +23,7 @@ dependencies:
   just_audio_web: 0.4.16
   shared_preferences: ^2.5.5
   url_launcher: ^6.3.3
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

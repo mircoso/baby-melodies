@@ -51,6 +51,8 @@ npx wrangler login
 npm run build && npm run deploy
 ```
 
+Chi ha l'app aperta riceve la nuova versione da sola: viene scaricata in background ed entra in uso quando l'app non è in primo piano e la riproduzione è ferma, oppure alla riapertura.
+
 L'app è pensata per i bambini piccoli: non contiene pubblicità.
 
 `web/_headers` imposta una Content-Security-Policy che blocca ogni risorsa esterna: nessun font o script viene caricato da altri siti. L'unica eccezione è il contatore delle visite.
